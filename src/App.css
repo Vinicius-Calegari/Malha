@@ -1,0 +1,531 @@
+.pagina {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 20px 40px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1 {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+button {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 550;
+  color: inherit;
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  padding: 9px 18px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.1s;
+}
+
+button:hover {
+  border-color: var(--suave);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+:focus-visible {
+  outline: 3px solid var(--medida);
+  outline-offset: 2px;
+}
+
+button.principal {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--papel);
+}
+
+button.link {
+  background: none;
+  border: 0;
+  color: var(--suave);
+  padding: 6px 0;
+}
+
+.seletor {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  width: max-content;
+  max-width: 100%;
+  margin: 24px auto 0;
+  padding: 4px;
+  background: var(--papel);
+  border-radius: 999px;
+}
+
+.seletor button {
+  border-color: transparent;
+  background: none;
+  padding: 8px 22px;
+}
+
+.seletor button[aria-pressed='true'] {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.veredito {
+  text-align: center;
+  margin: 28px auto 20px;
+  min-height: 108px;
+}
+
+.veredito h2 {
+  font-size: clamp(1.6rem, 4.2vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.veredito p {
+  margin-top: 8px;
+  color: var(--suave);
+}
+
+.palco {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px;
+  background: var(--papel);
+  border-radius: 24px;
+}
+
+.veredito-curto {
+  display: none;
+}
+
+.desenho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cena {
+  width: 100%;
+  max-width: 270px;
+}
+
+.desenho output {
+  font-size: 2.4rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.desenho small {
+  font-size: 1rem;
+  color: var(--suave);
+}
+
+.cena .marca,
+.cena .chao,
+.cena .trilho {
+  stroke: var(--linha);
+  stroke-width: 2;
+  fill: none;
+}
+
+.cena .rotulo {
+  fill: var(--suave);
+  font-size: 11px;
+}
+
+.cena .alvo {
+  stroke: var(--alvo);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+
+.cena .peca {
+  fill: var(--tinta);
+}
+
+.cena .furo {
+  fill: var(--papel);
+}
+
+.cena .peca-linha,
+.cena .suporte,
+.cena .parede,
+.cena .cano,
+.cena .haste {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cena .haste {
+  stroke: var(--medida);
+  stroke-width: 13;
+}
+
+.cena rect.parede {
+  stroke-width: 3;
+}
+
+.cena .helice {
+  fill: var(--medida);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cena .girando {
+  animation: girar 0.11s linear infinite;
+}
+
+@keyframes girar {
+  50% {
+    transform: scaleX(0.25);
+  }
+}
+
+.cena .vento {
+  stroke: var(--suave);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 9 7;
+}
+
+.cena .liquido {
+  fill: var(--medida);
+  opacity: 0.35;
+}
+
+.cena .jorro {
+  stroke: var(--medida);
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.cena .vidro {
+  fill: var(--grade);
+}
+
+.cena .brasa {
+  fill: var(--alvo);
+}
+
+.cena .resistencia {
+  fill: none;
+  stroke: var(--alvo);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.cena .porta {
+  fill: var(--sombra);
+}
+
+.cena .termometro {
+  fill: var(--grade);
+}
+
+.cena .mercurio {
+  fill: var(--medida);
+}
+
+.grafico {
+  position: relative;
+  min-width: 0;
+}
+
+.grafico canvas {
+  display: block;
+  font-family: inherit;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding: 0 0 0 34px;
+  list-style: none;
+  font-size: 0.82rem;
+  color: var(--suave);
+}
+
+.legenda li::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-top: 3px solid var(--medida);
+}
+
+.legenda .l-alvo::before {
+  border-top: 2px dashed var(--alvo);
+}
+
+.legenda .l-sombra::before {
+  border-top-color: var(--sombra);
+}
+
+.dica-grafico {
+  position: absolute;
+  top: 40px;
+  display: flex;
+  flex-direction: column;
+  margin-left: 8px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  background: var(--tinta);
+  color: var(--papel);
+  border-radius: 8px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.transporte,
+.acoes,
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.alvo-campo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 8px;
+  font-weight: 550;
+}
+
+.alvo-campo span {
+  min-width: 62px;
+  color: var(--suave);
+}
+
+input[type='range'],
+input[type='checkbox'] {
+  accent-color: var(--medida);
+}
+
+.ganhos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 36px;
+}
+
+.ganho {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  row-gap: 6px;
+}
+
+.ganho label {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.ganho small {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--suave);
+}
+
+.ganho output {
+  font-size: 1.15rem;
+}
+
+.ganho input,
+.ganho p {
+  grid-column: 1 / -1;
+}
+
+.ganho input {
+  width: 100%;
+  height: 30px;
+}
+
+.ganho p {
+  font-size: 0.85rem;
+  color: var(--suave);
+}
+
+.meta {
+  margin-top: 32px;
+  text-align: center;
+  font-weight: 550;
+}
+
+.meta.cumprida {
+  color: var(--esforco);
+}
+
+.opcoes {
+  gap: 22px;
+  font-size: 0.9rem;
+  color: var(--suave);
+}
+
+.opcoes label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+}
+
+.aviso {
+  min-height: 24px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--suave);
+}
+
+footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--suave);
+}
+
+footer a {
+  color: inherit;
+}
+
+dialog {
+  margin: auto;
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 28px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+dialog.largo {
+  width: min(720px, calc(100vw - 32px));
+}
+
+dialog::backdrop {
+  background: rgb(8 12 22 / 0.55);
+}
+
+dialog h2 {
+  margin-bottom: 12px;
+}
+
+dialog dt {
+  margin-top: 12px;
+  font-weight: 650;
+}
+
+dialog dd {
+  color: var(--suave);
+}
+
+dialog p {
+  margin-top: 12px;
+}
+
+dialog pre {
+  overflow: auto;
+  max-height: 50vh;
+  padding: 16px;
+  font-size: 0.8rem;
+  background: var(--fundo);
+  border-radius: 12px;
+}
+
+dialog form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+@media (max-width: 720px) {
+  .pagina {
+    padding: 16px 12px 32px;
+  }
+
+  .seletor button {
+    padding: 8px 15px;
+  }
+
+  .veredito {
+    min-height: 132px;
+  }
+
+  .palco {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 10px;
+    border-radius: 18px;
+  }
+
+  .desenho {
+    flex-direction: row;
+    gap: 18px;
+  }
+
+  .cena {
+    width: auto;
+    height: 110px;
+  }
+
+  .veredito-curto {
+    display: block;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 650;
+  }
+
+  .desenho output {
+    min-width: 108px;
+    font-size: 1.9rem;
+  }
+
+  .ganhos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .alvo-campo {
+    width: 100%;
+    justify-content: center;
+    margin: 0;
+  }
+}
+
+/* No celular o desenho e o gráfico ficam presos no topo enquanto se mexe nos ganhos. */
+@media (max-width: 720px) and (min-height: 660px) {
+  .palco {
+    position: sticky;
+    top: 6px;
+    z-index: 1;
+    box-shadow: 0 10px 24px -14px rgb(8 12 22 / 0.45);
+  }
+}
