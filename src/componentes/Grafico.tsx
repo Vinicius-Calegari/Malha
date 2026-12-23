@@ -15,7 +15,7 @@ export function Grafico({ planta, foto, aoMudarAlvo }: Props) {
   const [largura, setLargura] = useState(600);
   const [mira, setMira] = useState<number | null>(null); // x do ponteiro
   const arrastando = useRef(false);
-  const compacto = largura < 480; // celular: gráfico baixo para caber junto dos controles
+  const compacto = window.innerWidth <= 720; // tela estreita: gráfico baixo, para caber junto dos controles
   const ALTURA = compacto ? 214 : 320;
   const CIMA = { y: 10, h: compacto ? 122 : 208 };
   const BAIXO = { y: CIMA.y + CIMA.h + 28, h: compacto ? 34 : 50 };
