@@ -49,4 +49,4 @@ npm run dev
 - Os modelos são simplificados. Os ganhos encontrados aqui são um ponto de partida: em um sistema real é preciso ajustar de novo.
 - O sketch gerado precisa da leitura do seu sensor e do acionamento do seu atuador.
 
-React, TypeScript, Vite e GSAP. Feito.
+React, TypeScript, Vite e GSAP.
